@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>I Love You</title>
+  <style>
+    :root{--bg1:#ffefe9;--bg2:#f0f8ff;--accent:#ff6b81}
+    html,body{height:100%;margin:0;font-family:Georgia, 'Times New Roman', serif}
+    body{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--bg1),var(--bg2));}
+    .card{width:92%;max-width:820px;padding:34px;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,0.12);backdrop-filter: blur(6px);background:rgba(255,255,255,0.5);text-align:center}
+    h1{font-size:48px;margin:0 0 10px;color:#7e1131;letter-spacing:1px}
+    a.loveLink{display:inline-block;padding:14px 22px;border-radius:12px;background:linear-gradient(90deg,var(--accent),#ff9fb1);color:white;text-decoration:none;font-weight:700;box-shadow:0 6px 18px rgba(255,107,129,0.25);transform:translateY(0);transition:transform .18s ease}
+    a.loveLink:active{transform:translateY(2px)}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Sweet Surprise</h1>
+    <a href="#" class="loveLink" id="openLove">Open your message ❤️</a>
+  </div>
+
+  <script>
+    const lovePage = `<!doctype html>
+    <html lang="en">
+    <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width,initial-scale=1" />
+      <title>I love you</title>
+      <style>
+        html,body{height:100%;margin:0;font-family:Georgia, 'Times New Roman', serif}
+        body{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 10% 20%, #fff0f6 0%, #ffeef4 15%, #ffdfe8 30%, #ffcbdc 55%, #fffafc 100%);}
+        h1{font-size:84px;margin:0;color:#a1003a;letter-spacing:1px;text-shadow:0 8px 28px rgba(161,0,58,0.18);}
+      </style>
+    </head>
+    <body>
+      <h1>I love you</h1>
+    </body>
+    </html>`;
+
+    document.getElementById('openLove').addEventListener('click', function(evt){
+      evt.preventDefault();
+      const newWin = window.open('', '_blank');
+      if(newWin){
+        newWin.document.open();
+        newWin.document.write(lovePage);
+        newWin.document.close();
+        try{ newWin.focus(); } catch(e){}
+      } else {
+        document.body.innerHTML = lovePage;
+      }
+    });
+  </script>
+</body>
+</html>
